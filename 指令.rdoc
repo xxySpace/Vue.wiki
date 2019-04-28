@@ -65,5 +65,6 @@ v-once
         <p>{{msg}}</p>
     </div>
 	
-具体可参考Vue.js的API
+具体可参考Vue.js的API:
+
 https://cn.vuejs.org/v2/api
