@@ -1,0 +1,69 @@
+v-text
+    元素的innerText只能在双标签中使用
+    <span v-text="msg"></span>
+v-html
+    元素的innerHTML，不能包含<!--{{xxx}} -->，使用v-html，被插入的内容都会当做HTML处理。但容易导致XSS攻击
+    <div v-html="message"></div>
+v-show
+    元素是否显示或隐藏。隐藏后，DOM结点仍然是被加载出来了，但是被display:none隐藏掉了。（涉及频繁操作DOM时，效率较高）
+    <div v-show="flag">{{message}}</div>
+v-if
+    元素是否移除或者插入。隐藏后，页面加载时DOM结点不会被加载出来。
+    <div v-if="show">{{message}}</div>
+v-else
+    元素是否满足条件。前一兄弟元素必须有 v-if 或 v-else-if。
+    <div v-if="show=='a'">This is A</div>
+    <div v-else-if="show=='b'">This is B</div>
+    <div v-else>This is others</div>
+v-else-if
+    元素是否满足条件。前一兄弟元素必须有 v-if 或 v-else-if。
+v-for
+    遍历内容。语法 alias in expression,alias可以是对象(以下eg:item, stu),index表示索引,key表示key值,val和value都表示value值。
+    可以使用对象的属性,eg:text表示item的属性。
+    <div v-for="item in items">{{ item.text }}</div>
+    可以使用操作数组 (item,index)
+    <div v-for="(item, index) in items"></div>
+    <div v-for="(val, key) in object"></div>
+    <li v-for="(stu,index) in stus"></li>
+    也可以使用操作对象 (value,key,index)
+    <div v-for="(val, key, index) in object"></div>
+    还可以遍历整数
+    <li v-for="n in 10">{{ n }}</li>
+v-on
+    缩写：@  绑定事件监听器。事件类型由参数指定。表达式可以是一个方法的名字或一个内联语句，如果没有修饰符也可以省略。
+    .stop - 调用 event.stopPropagation()。
+    .prevent - 调用 event.preventDefault()。
+    .capture - 添加事件侦听器时使用 capture 模式。
+    .self - 只当事件是从侦听器绑定的元素本身触发时才触发回调。
+    .{keyCode | keyAlias} - 只当事件是从特定键触发时才触发回调。
+    .native - 监听组件根元素的原生事件。
+    .once - 只触发一次回调。
+    .left - (2.2.0) 只当点击鼠标左键时触发。
+    .right - (2.2.0) 只当点击鼠标右键时触发。
+    .middle - (2.2.0) 只当点击鼠标中键时触发。
+    .passive - (2.3.0) 以 { passive: true } 模式添加侦听器
+v-bind
+    缩写：:  动态地绑定一个或多个特性，或一个组件 prop 到表达式。
+v-model
+    在表单控件或者组件上创建双向绑定。
+v-pre
+    跳过这个元素和它的子元素的编译过程。可以用来显示原始 Mustache 标签。跳过大量没有指令的节点会加快编译。
+    <span v-pre>{{ this will not be compiled }}</span>
+v-cloak
+    这个指令保持在元素上直到关联实例结束编译。和 CSS 规则如 [v-cloak] { display: none } 一起用时，这个指令可以隐藏未编译的 Mustache 标签直到实例准备完毕。
+    [v-cloak] {
+        display: none;
+    }
+
+    <div v-cloak>
+        {{ message }}
+    </div>
+v-once
+    只渲染元素和组件一次。随后的重新渲染，元素/组件及其所有的子节点将被视为静态内容并跳过。这可以用于优化更新性能。
+    <div v-once>
+        <h1>comment</h1>
+        <p>{{msg}}</p>
+    </div>
+	
+具体可参考Vue.js的API
+https://cn.vuejs.org/v2/api
