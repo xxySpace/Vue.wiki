@@ -1,0 +1,11 @@
+在router.js中加入以下代码修复路由跳转问题。
+<pre><code>
+import Router from 'vue-router';
+Vue.use(Router);
+
+const originalPush = Router.prototype.push;
+Router.prototype.push = function push(location, onResolve, onReject) {
+	if (onResolve || onReject) return originalPush.call(this, location, onResolve, onReject)
+	return originalPush.call(this, location).catch(err => err)
+};
+</code></pre>
